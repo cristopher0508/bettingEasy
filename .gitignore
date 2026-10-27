@@ -1,0 +1,17 @@
+
+# Dependencias
+**/node_modules/
+
+# Variables de entorno y secretos
+**/.env
+**/.env.*
+!**/.env.example
+
+# Compilaciones
+**/dist/
+**/build/
+
+# Archivos del sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/

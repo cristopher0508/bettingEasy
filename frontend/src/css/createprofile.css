@@ -1,0 +1,79 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+
+.form-profile-container{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #F3F4F6;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.form-profile{
+    width: 500px;
+    height: 620px;
+    border: 1px solid lightgray;
+    overflow-y: auto;
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-profile-div-logo{
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.profile-logo{
+    width: 200px;
+    height: 130px;
+    object-fit: cover;
+}
+
+.form-profile-title{
+    text-align: center;
+    font-size: 30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.div-content-inputs{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.input-profile{
+    height: 30px;
+    padding-left: 10px;
+    font-size: 18px;
+
+}
+
+.textarea-profile{
+    height: 100px;
+    resize: none;
+    padding: 10px;
+    font-size: 15px;
+}
+
+.button-profile{
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #16A34A;
+    border: none;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+    margin-top: 5px;
+    cursor: pointer;
+}
