@@ -28,4 +28,17 @@ const createParticipant  = async(participant_id, betting_post_id, betting_owner_
     }
 }
 
-export default {createParticipant}
+const getParticipantsByPost = async(betting_post_id)=>{
+    try{
+        const query = `SELECT p. *, b.bettor_id, bettor_name, bettor_image FROM bettor_participants p JOIN bettor_profile b 
+        ON p.participant_id = b.bettor_id WHERE betting_post_id = $1 ORDER BY created_at DESC`
+
+        const result = await db.query(query, [betting_post_id])
+        return result.rows
+        
+    }catch(error){
+        return `Hubo un error : ${error}`
+    }
+}
+
+export default {createParticipant, getParticipantsByPost}

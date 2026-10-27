@@ -2,7 +2,8 @@ import { useEffect, useState } from "react"
 import { type DataPost } from "../Home"
 import { type Selections } from "./Form"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons"
+import { faChevronLeft, faChevronRight, faUsers } from "@fortawesome/free-solid-svg-icons"
+import { ModalParticipants } from "./ModalParticipants"
 import axios from 'axios'
 import '../css_components/post.css'
 
@@ -24,9 +25,30 @@ interface dataParticipant {
     betting_result: string
 }
 
+export interface Participants {
+    betting_owner_post_id:number,
+    betting_post_id:number,
+    betting_result:string,
+    bettor_id:number,
+    bettor_image:string,
+    bettor_name:string,
+    bettor_participant_id:number,
+    created_at:string,
+    participant_id:number
+}
+
 export const Post = ({props}:PropsData)=>{
     useEffect(()=>{
-        
+         const getParticipants = async():Promise<void>=>{
+            try{
+            const response = await axios.get(`http://localhost:3000/api/participant/getParticipants-by-post/${props.betting_post_id}`)
+            console.log(response.data)
+            setParticipants(response.data)
+            }catch(error){
+                console.log(error)
+            }
+         }
+         getParticipants()
         
     }, [])
     const [numForms, setNumForms] = useState<number>(0)
@@ -35,6 +57,8 @@ export const Post = ({props}:PropsData)=>{
     const [points, setPoints] = useState<number>(props.betting_points)
     const [start, setStart] = useState<boolean>(false)
     const [buttonsDisabled, setButtonsDisabled] = useState<boolean>(false)
+    const [modalPaticipant, setModalParticipant] = useState<boolean>(false)
+    const [participants, setParticipants] = useState<Participants[]>([])
     const datos: string | null = localStorage.getItem("bettor_profile")
     const user  = datos ? JSON.parse(datos): null
     
@@ -134,11 +158,16 @@ export const Post = ({props}:PropsData)=>{
 
     }
     return(<>
+    {modalPaticipant && (<ModalParticipants props={participants} onClose={()=>setModalParticipant(false)}/>)}
     <div className="post-content">
         <div className="content-img-name-points">
             <img src={`http://localhost:3000/uploads/photoProfile/${props.bettor_image}`} alt=""  className="bettor-image"/>
             <h4 className="bettor_name">{props.bettor_name}</h4>
-            <span className="post_point">Points:{props.betting_points}</span>
+            <div className="content-icon-point">
+                <FontAwesomeIcon icon={faUsers} className="icon-users" onClick={()=>{setModalParticipant(true)}}/>
+                <span className="post_point">Points:{props.betting_points}</span>
+            </div>
+            
         </div>
         <h3 className="betting_title">
             {props.betting_questions[numForms].betting_title}

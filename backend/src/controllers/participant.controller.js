@@ -15,3 +15,15 @@ export const createParticipant = async(req, res)=>{
 
     }
 }
+
+export const getParticipantsByPost = async(req, res)=>{
+    try{
+        const {betting_post_id}= req.params
+        const participant = parseInt(betting_post_id)
+        const getParticipants = await Participant.getParticipantsByPost(participant)
+        return res.json(getParticipants)
+
+    }catch(error){
+        return res.json(error)
+    }
+}
