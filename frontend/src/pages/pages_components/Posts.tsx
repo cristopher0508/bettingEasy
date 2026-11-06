@@ -37,7 +37,7 @@ export interface Participants {
     participant_id:number
 }
 
-export const Post = ({props}:PropsData)=>{
+export const Post = ({props}:PropsData | any)=>{
     useEffect(()=>{
          const getParticipants = async():Promise<void>=>{
             try{
@@ -68,7 +68,7 @@ export const Post = ({props}:PropsData)=>{
         setNumImages((prev:number):number=>{
             const next = prev + 1
             if(next === props.betting_questions[numForms].betting_images.length){
-                return 0
+                return 0;
             }
             return next;
         })
@@ -180,8 +180,8 @@ export const Post = ({props}:PropsData)=>{
         
             alt=""  className="image-post"/>
         </div>
-
-        <div className="selections-content">
+          {user.bettor_id !== props.betting_post_author_id ? (<>
+          <div className="selections-content">
             {props.betting_questions[numForms].betting_options.map((option:any)=>{
                 return(<>
                 <button className="options" disabled={selectioned.some((selection)=>{
@@ -199,9 +199,9 @@ export const Post = ({props}:PropsData)=>{
             <button className="button-detras"  onClick={backPage}>Cancel</button>
             <button className="button-siguiente" disabled={start} onClick={Start}>Start</button>
         </div>
-        
 
 
+        </>): ""} 
     </div>
     </>)
 

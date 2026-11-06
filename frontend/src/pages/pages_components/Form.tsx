@@ -73,6 +73,11 @@ export const Form = ({formOne,onSubmit, bettor_id,  countForm}:FormProps)=>{
     }
 
     const handleSubmitNext = async():Promise<void> =>{
+        const everyFalse = selections.every((selection)=>selection.state == false)
+        if(everyFalse){
+            console.log("Tienes todas las eleciones falses, pon una verdadera")
+            return;  
+        }
         onSubmit()
     
         const newDataForm: FormsBettings ={

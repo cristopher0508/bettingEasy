@@ -69,12 +69,12 @@ export const Header = ()=>{
                 <Link to={'/create-betting'} className='icon-link'><FontAwesomeIcon icon={faUpload} className='icon'/></Link>
                 <p className='text-icon'>Upload</p>
             </div>
-            <div className='icon-content'>
-                <FontAwesomeIcon icon={faUser} className='icon'/>
-                <p className='text-icon'>Profile</p>
+            <div className='icon-content icon-profile'>
+             <Link to={`/profile/${user.bettor_id}`} className='icon-link'><FontAwesomeIcon icon={faUser} className='icon'/>
+                <p className='text-icon text-icon-profile'>Profile</p></Link>
             </div>
             <div className='icon-content'>
-                <FontAwesomeIcon icon={faCoins} className='icon'/>
+               <Link to={'/create-room'}> <FontAwesomeIcon icon={faCoins} className='icon'/></Link>
                 <p className='text-icon'>Betting</p>
             </div>
         </div>

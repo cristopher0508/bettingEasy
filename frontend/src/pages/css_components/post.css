@@ -153,7 +153,7 @@
 .options:disabled {
   background-color: #cccccc;
   color: #666666;
-  cursor: not-allowed; /* Cambia el cursor a un símbolo de prohibido */
+  cursor: pointer;
   border: 1px solid #999999;
   opacity: 0.6; /* Le da un tono semi-transparente */
 }

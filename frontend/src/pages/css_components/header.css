@@ -111,11 +111,24 @@
 .icon{
     font-size: 25px;
     cursor: pointer;
+    color: #000;
     
+}
+
+.icon-profile{
+    display: flex;
+    
+}
+
+.icon-link{
+    text-decoration: none;
 }
 
 .text-icon{
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
+}
+.text-icon-profile{
+    margin-top: 10px;
 }
 

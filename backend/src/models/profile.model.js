@@ -19,4 +19,32 @@ const createProfile = async(name, description, image, age,author)=>{
 
 } 
 
-export default {createProfile}
+const showProfile = async(id)=>{
+    try{
+        const query = `SELECT 
+        p.*,
+        bp.*
+        FROM bettor_profile AS p
+        LEFT JOIN betting_posts AS bp ON  bp.betting_post_author_id = p.bettor_id WHERE p.bettor_id = $1`
+        const result = await db.query(query, [id])
+        return result.rows
+
+    }catch(error){
+        return `Hubo un error: ${error}`
+    }
+}
+
+const searchProfile = async(bettor_name)=>{
+    try{
+        const terminoQuery = `%${bettor_name}%`
+        const query = `SELECT bettor_id, bettor_name, bettor_image FROM bettor_profile WHERE bettor_name ILIKE $1`
+        const result = await db.query(query, [terminoQuery])
+        return result.rows;
+
+        
+    }catch(error){
+        return `Error en el servidor del perfil: ${error}`
+    }
+}
+
+export default {createProfile, showProfile, searchProfile}
