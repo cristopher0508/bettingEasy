@@ -66,7 +66,7 @@ export const Profile = ():React.JSX.Element=>{
 
         </div>
          <div className="content-posts-profile">
-            {data.map((post)=>{
+            { data.map((post)=>{
                 return(<>
                 <Post props={post}/>
                 </>)

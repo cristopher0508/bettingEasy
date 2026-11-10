@@ -75,7 +75,7 @@ export const CreateProfile = ()=>{
             const response = await Axios.post("http://localhost:3000/api/profile/create-profile", form,
                 {headers:{'Content-Type': 'multipart/form-data'}}
             )
-            navigate("/")
+            navigate("/sign-in")
             console.log(response.data)
 
         }catch(error){

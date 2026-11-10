@@ -18,7 +18,8 @@ export interface Notifications {
     bettor_id:number,
     bettor_image:string,
     bettor_name:string,
-    created_at:string 
+    created_at:string ,
+    room_uuid:string
 }
 
 export const Header = ()=>{

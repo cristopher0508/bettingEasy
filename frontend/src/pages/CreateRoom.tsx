@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios'
 import photoLogo from '../assets/Creación de apuesta con VS y monedas.png'
 import { Header } from './pages_components/Header';
@@ -10,10 +11,19 @@ interface RolElections {
 
 }
 
+
+
 interface Profiles {
     bettor_id: number,
     bettor_image: string,
     bettor_name: string
+}
+
+interface DataToCreateRoom{
+    rol: string,
+    category: string,
+    players: Profiles[],
+    anfitrion_id: number
 }
 
 export const CreateRoom = ():React.JSX.Element=>{
@@ -21,11 +31,24 @@ export const CreateRoom = ():React.JSX.Element=>{
     const [inputProfileOne, setInputProfileOne] = useState<string>("")
     const [profiletwo, setProfileTwo] = useState<Profiles[]>([])
     const [profileone, setProfileOne] = useState<Profiles[]>([])
+    const [players, setPlayers] = useState<Profiles[]>([])
+
     const [statusButton, setStatusButton] = useState<boolean>(true)
     const [rol, setRol] = useState<RolElections>({
         category:"",
         rol:""
     })
+    const navigate = useNavigate()
+    const datos: string | null = localStorage.getItem("bettor_profile")
+    const user  = datos ? JSON.parse(datos): null
+    useEffect(()=>{
+        const bettorExists = localStorage.getItem("bettor_profile")
+        if(bettorExists == null){
+            navigate("/sign-in")
+        }else{
+            console.log("hay un usuario")
+        }
+    }, [])
 
     const handleSelectRol = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>)=>{
         setRol((prevData)=>({
@@ -63,12 +86,34 @@ export const CreateRoom = ():React.JSX.Element=>{
 
     const handleInputTwo = (profile:Profiles)=>{
         setInputProfileTwo(profile.bettor_name)
+        setPlayers((prevData)=>[...prevData, profile])
         setProfileTwo([])
     }
 
     const handleInputOne = (profile:Profiles)=>{
         setInputProfileOne(profile.bettor_name)
+        setPlayers((prevData)=>[...prevData, profile])
         setProfileOne([])
+    }
+
+    const handleSubmit = async(e:React.FormEvent<HTMLFormElement>):Promise<void>=>{
+        try{
+        e.preventDefault()
+        const newRoom : DataToCreateRoom = {
+            rol: rol.rol,
+            category: rol.category,
+            players:players,
+            anfitrion_id: user.bettor_id
+        }
+
+        const response = await axios.post("http://localhost:3000/api/room/create-room", newRoom)
+        console.log(response.data)
+        navigate(`/room/${response.data}`)
+        console.log(newRoom)
+    }catch(error){
+        console.log(`Hubo un error al crear la sala : ${error}`)
+    }
+
     }
 
 
@@ -76,7 +121,7 @@ export const CreateRoom = ():React.JSX.Element=>{
     return(<>
     <Header />
     <div className='create-room-container'>
-        <form action="" className='form-create-room'>
+        <form action="" className='form-create-room' onSubmit={handleSubmit}>
             <div className='div-image-logo'>
                 <img src={photoLogo} alt=""  className='image-logo'/>
             </div>
@@ -141,7 +186,10 @@ export const CreateRoom = ():React.JSX.Element=>{
 
 
             </div>: ""}
-            <button type='submit' className='button-invite' disabled={!inputProfileOne || !inputProfileTwo}>Invite</button>
+            <button type='submit' className='button-invite' disabled={(rol.rol == "Anfitrion" 
+            && !inputProfileOne || !inputProfileTwo) || (rol.rol == "Participante" && !inputProfileTwo)
+
+            }>Invite</button>
             </div>
           
         </form>

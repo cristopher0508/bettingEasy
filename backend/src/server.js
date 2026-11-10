@@ -8,8 +8,10 @@ import ProfileRouter from './routes/profile.route.js'
 import BettingRouter from './routes/bettings.route.js'
 import ParticipantRouter from './routes/participant.route.js'
 import Notifications from './routes/notications.route.js'
+import Rooms from './routes/betting_room.route.js'
 import { createServer } from "http";
 import {Server} from 'socket.io'
+import { registerSockets } from "./sockets/index.js";
 import fs from 'fs';
 import path from 'path'
 
@@ -22,9 +24,11 @@ const io = new Server(httpServer, {
     }
 });
 
+app.set("io", io)
+
 const corsOptions = {
     origin: "http://localhost:5173",
-    methods: 'GET, POST',
+    methods: ["GET", "POST", "PUT", "DELETE"],
     optionsSuccessStatus: 200
 
 }
@@ -51,8 +55,9 @@ app.use("/api/profile/", ProfileRouter)
 app.use("/api/betting/", BettingRouter)
 app.use("/api/participant/", ParticipantRouter)
 app.use("/api/notifications/", Notifications)
+app.use("/api/room/", Rooms)
 
-
+registerSockets(io)
 
 httpServer.listen(3000, () => {
     console.log("Server + Socket.IO on port 3000");

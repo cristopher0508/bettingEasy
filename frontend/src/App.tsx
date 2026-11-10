@@ -8,6 +8,7 @@ import { FormProvider } from './context/FormBettingContext';
 import { Profile } from './pages/Profile';
 import { Home } from './pages/Home';
 import { CreateRoom } from './pages/CreateRoom';
+import { Room } from './pages/Room';
 function App(): React.JSX.Element {
 
   return (
@@ -21,6 +22,7 @@ function App(): React.JSX.Element {
       <Route path='/create-betting' element={<CreateBetting />}/>
       <Route path='/profile/:id' element={<Profile />}/>
       <Route path='/create-room' element={<CreateRoom />}/>
+      <Route path='/room/:uuid' element={<Room />}/>
     </Routes>
     </FormProvider>
     </BrowserRouter>

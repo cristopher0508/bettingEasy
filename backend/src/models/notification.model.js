@@ -1,17 +1,27 @@
 import db from '../config/db.js'
 
-const createNotification=async(type, sender, recipient, post_id)=>{
-    const query = `INSERT INTO betting_notifications(
-    betting_notification_type, betting_notification_sender,
-    betting_notification_recipient, betting_notification_post_id,
-    betting_notification_message) VALUES ($1, $2, $3, $4, $5)`
+const createNotification=async(type, sender, recipient, post_id, room_uuid)=>{
+    let query 
     let result;
     let message;
     switch(type){
         case 1:
+            query = `INSERT INTO betting_notifications(
+            betting_notification_type, betting_notification_sender,
+            betting_notification_recipient, betting_notification_post_id,
+            betting_notification_message) VALUES ($1, $2, $3, $4, $5)`
             message = "participo en tu post"
             result = await db.query(query,[type, sender, recipient, post_id, message])
-            return `notification has been created`
+            return `Notification has been created`
+            break;
+        case 2:
+            query = `INSERT INTO betting_notifications(
+            betting_notification_type, betting_notification_sender,
+            betting_notification_recipient, betting_notification_post_id,
+            betting_notification_message, room_uuid) VALUES ($1, $2, $3, $4, $5, $6)`
+            message = "te invito a participar en su room"
+            result = await db.query(query, [type, sender, recipient, post_id, message, room_uuid])
+            return `Notification has been created`;
             break;
         default:
             return `Por favor elije un numero correspondiente`

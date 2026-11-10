@@ -86,3 +86,27 @@
     margin-top: 10px;
 }
 
+.content-button-room{
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    width: auto;
+    padding: 5px;
+
+}
+
+.button-accept{
+    padding: 8px;
+    border-radius: 7px;
+    border: none;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    background-color: #16A34A;
+    cursor: pointer;
+}
+
+.button-accept:hover{
+    background-color: #15803D;
+}

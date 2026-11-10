@@ -47,4 +47,18 @@ const allBettingsPosts = async() =>{
 }
 
 
-export default {createBettings, allBettingsPosts}
+const bringPostbyCategory = async(category, player_one, player_two) =>{
+    try{
+        const query = `SELECT * FROM betting_posts WHERE betting_category = $1 AND betting_post_author_id <> $2
+        AND betting_post_author_id <> $3`
+        const result = await db.query(query, [category, player_one, player_two])
+        return result.rows
+
+
+    }catch(error){
+        return `No se pudieron traer los post : ${error}`
+    }
+
+}
+
+export default {createBettings, allBettingsPosts, bringPostbyCategory}
