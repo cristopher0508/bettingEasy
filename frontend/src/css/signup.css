@@ -17,7 +17,7 @@
 
 .sign-up-form-user{
     width: 400px;
-    height: 570px;
+    height: auto;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -37,7 +37,7 @@
 
 }
 
-.image-logo{
+.image-logo-signup{
     width: 200px;
     height: 150px;
     object-fit: cover;

@@ -6,6 +6,7 @@ import { Header } from './pages_components/Header.tsx'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronLeft, faChevronRight} from "@fortawesome/free-solid-svg-icons"
 import {socket} from '../socket.ts'
+import { ModalResult } from './pages_components/ModalResult.tsx'
 import '../css/room.css'
 export interface DataRoom{
     room_id: number,
@@ -27,11 +28,26 @@ export interface DataRoom{
 
 }
 
+export interface options {
+    selection:string,
+    state:boolean
+}
+
+export interface game {
+    roomUUID: string,
+    numForms: number,
+    players: any[],
+    winner_id:number
+}
+
 export const Room = ()=>{
     const {uuid} = useParams()
     const [room, setRoom] = useState<DataRoom | null>(null)
     const [numImages, setNumImages] = useState<number>(0)
     const [numForms, setNumForms] = useState<number>(0)
+    const [result, setResult] = useState<number | string | game>("")
+    const datos: string | null = localStorage.getItem("bettor_profile")
+    const user  = datos ? JSON.parse(datos): ""
 
     const nextImages = ():void=>{
         console.log("siguiente")
@@ -56,25 +72,52 @@ export const Room = ()=>{
 
     }
 
+    const handleSelections = (selection: options)=>{
+        const selectioned: options = {
+            selection: selection.selection,
+            state: selection.state
+        } 
+
+        const response = {
+            roomUUID: uuid,
+            playerId: user.bettor_id,
+            option: selectioned
+        }
+
+        socket.emit("select-option", response)
+        setNumForms((prev:number):number=>{
+            const next = prev + 1
+            if(next == room?.post.betting_questions.length){
+                return room?.post.betting_questions.length-1
+            }
+            return next
+        })
+
+    }
+
     useEffect(()=>{
         if(!uuid) return;
         const datos: string | null = localStorage.getItem("bettor_profile")
         const user  = datos ? JSON.parse(datos): ""
         
-
+        const onRoomError = (error: any) => console.log(error);
+        const onGameResult = (data: any) => setResult(data);
         
         socket.on("room-data", (data:DataRoom)=>{
             console.log(data)
             setRoom(data)})
         socket.on("room-error", (error)=>console.log(error))
-        socket.connect()
+        if (!socket.connected) socket.connect();
         socket.emit("join-room", uuid)
+        socket.on("game-result", (data)=>setResult(data))
         return ()=>{
             socket.off("room-data")
+            socket.off("room-error", onRoomError);
+            socket.off("game-result", onGameResult);
             socket.disconnect()
         }
     }, [uuid])
-
+    console.log(result)
     return (<>
     <Header />
     {room?.player_two == null && (<ModalRoom props={room}/>)}
@@ -114,7 +157,7 @@ export const Room = ()=>{
                 <div className="selections-content">
                  {room?.post.betting_questions[numForms].betting_options.map((option:any)=>{
                 return(<>
-                <button className="options">{option.selection}</button>
+                <button className="options" onClick={()=>handleSelections(option)}>{option.selection}</button>
                 </>)
                 })}
                </div>
@@ -129,5 +172,6 @@ export const Room = ()=>{
 
 
     </div>
+    {result ? (<ModalResult props={result} room={room ? room : null} />):""}
     </>)
 }

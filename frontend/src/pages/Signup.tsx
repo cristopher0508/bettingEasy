@@ -67,7 +67,7 @@ export const Signup = (): React.JSX.Element=>{
         <div className='sign-up-container'>
             <form action="" className='sign-up-form-user' onSubmit={handleSubmit}>
                 <div className='div-logo-image'>
-                    <img src={bettingLogo} alt=""  className='image-logo'/>
+                    <img src={bettingLogo} alt=""  className='image-logo-signup'/>
                 </div>
                 <h3 className='title-sign-up'>SIGN UP</h3>
                 <div className='div-label-input'>
