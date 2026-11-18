@@ -197,7 +197,9 @@ export const Post = ({props}:PropsData | any)=>{
 
         <div className="content-submit">
             <button className="button-detras"  onClick={backPage}>Cancel</button>
-            <button className="button-siguiente" disabled={start} onClick={Start}>Start</button>
+            <button className="button-siguiente" disabled={start 
+            || participants.some((participant)=>participant.participant_id === user.bettor_id)
+            } onClick={Start}>Start</button>
         </div>
 
 

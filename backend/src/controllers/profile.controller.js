@@ -10,7 +10,7 @@ export const CreateProfile = async(req, res)=>{
     }
 
     const newProfile = await ProfileModel.createProfile(name, description, filename, parseInt(age), parseInt(author))
-    return res.json({message: `perfil creado exitosamente`, profile:newProfile})
+    return res.json(newProfile)
     
 
     }catch(error){

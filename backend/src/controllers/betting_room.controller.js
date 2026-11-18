@@ -4,7 +4,7 @@ import Room from '../models/betting_room.model.js'
 export const createRoom = async(req, res)=>{
     try{
         console.log(req.body)
-        const {rol, category, anfitrion_id} = req.body
+        const {rol, category, anfitrion_id, coins_wagered} = req.body
 
         const bringPosts = await Posts.bringPostbyCategory(category, anfitrion_id, req.body.players[0].bettor_id)
         console.log(bringPosts)
@@ -12,7 +12,7 @@ export const createRoom = async(req, res)=>{
         const numberRandom = idsPosts.length == 1 && idsPosts.length > 0 ? idsPosts[0] : idsPosts[Math.floor(Math.random()*idsPosts.length)]
         let newRoom ;
         if(rol == 'Participante'){
-            newRoom = await Room.createRoom(rol, anfitrion_id, req.body.players[0].bettor_id, numberRandom, anfitrion_id, category)
+            newRoom = await Room.createRoom(rol, anfitrion_id, req.body.players[0].bettor_id, numberRandom, anfitrion_id, category, parseInt(coins_wagered))
             return res.json(newRoom)
         }
         return res.json({message: "Los mensajes llegaron"})

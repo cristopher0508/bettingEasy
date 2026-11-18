@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { ModalRoom } from './pages_components/ModalRoom.tsx'
 import { Header } from './pages_components/Header.tsx'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronLeft, faChevronRight} from "@fortawesome/free-solid-svg-icons"
+import { faChevronLeft, faChevronRight, faCoins} from "@fortawesome/free-solid-svg-icons"
 import {socket} from '../socket.ts'
 import { ModalResult } from './pages_components/ModalResult.tsx'
 import '../css/room.css'
@@ -21,6 +21,7 @@ export interface DataRoom{
     started_at: null | string,
     finished_at : null | string,
     betting_room_category: string,
+    coins_wagered: number,
     post: any,
     player_one_profile: any | null,
     player_two_profile: any | null
@@ -47,6 +48,7 @@ export const Room = ()=>{
     const [numForms, setNumForms] = useState<number>(0)
     const [result, setResult] = useState<number | string | game>("")
     const datos: string | null = localStorage.getItem("bettor_profile")
+    const navigate = useNavigate()
     const user  = datos ? JSON.parse(datos): ""
 
     const nextImages = ():void=>{
@@ -109,7 +111,14 @@ export const Room = ()=>{
         socket.on("room-error", (error)=>console.log(error))
         if (!socket.connected) socket.connect();
         socket.emit("join-room", uuid)
-        socket.on("game-result", (data)=>setResult(data))
+        socket.on("game-result", (data)=>{
+            setResult(data)
+            setTimeout(()=>{
+                setResult("")
+                navigate("/")
+            }, 3000)
+        
+        })
         return ()=>{
             socket.off("room-data")
             socket.off("room-error", onRoomError);
@@ -126,6 +135,10 @@ export const Room = ()=>{
             <div className='content-player-one'>
                     <img src={`http://localhost:3000/uploads/photoProfile/${room?.player_one_profile.bettor_image}`} alt="" className='player-image'/>
                     <h3 className='player-name'>{room?.player_one_profile.bettor_name}</h3>
+                    <div className='content-coins'>
+                    <FontAwesomeIcon icon={faCoins} className='coins-wagered'/>
+                    <span className='span-coins'>{Number(room?.coins_wagered)/2}</span>
+                    </div>
                 
             </div>
             <div className='content-versus'>
@@ -134,6 +147,10 @@ export const Room = ()=>{
             <div className='content-player-two'>
                     <img src={`http://localhost:3000/uploads/photoProfile/${room?.player_two_profile?.bettor_image}`} alt="" className='player-image'/>
                     <h3 className='player-name'>{room?.player_two_profile?.bettor_name}</h3>
+                   <div className='content-coins'>
+                    <FontAwesomeIcon icon={faCoins} className='coins-wagered'/>
+                    <span className='span-coins'>{Number(room?.coins_wagered)/2}</span>
+                    </div>
                 
             </div>
         

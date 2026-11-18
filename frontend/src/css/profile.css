@@ -79,6 +79,11 @@
 
 }
 
+.coins-logo-profile{
+    color: #FFD700;
+    font-size: 25px;
+}
+
 .content-posts-profile{
     width: 80%;
     display: flex;

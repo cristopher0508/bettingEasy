@@ -42,7 +42,7 @@ export const Signin = ():React.JSX.Element =>{
             console.log(response.data)
             if(response.data.itsProfile == true){
                 localStorage.setItem("bettor_profile", JSON.stringify(response.data.bettor))
-                navigate("/create-betting")
+                navigate("/")
             }else{
             localStorage.setItem("user", JSON.stringify(response.data))    
             navigate('/create-profile')

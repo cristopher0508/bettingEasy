@@ -1,21 +1,21 @@
 import db from '../config/db.js'
 import notificationModel from './notification.model.js';
 
-const createRoom = async(rol, player_one, player_two, post_id, anfitrion_id, category)=>{
+const createRoom = async(rol, player_one, player_two, post_id, anfitrion_id, category, coins_wagered)=>{
     try{
         let query;
         let result;
         if(rol == "Participante"){
-        query = `INSERT INTO betting_rooms(player_one,  post_id, anfitrion_id, betting_room_category) VALUES (
-        $1, $2, $3, $4) RETURNING room_uuid`
+        query = `INSERT INTO betting_rooms(player_one,  post_id, anfitrion_id, betting_room_category, coins_wagered) VALUES (
+        $1, $2, $3, $4, $5) RETURNING room_uuid`
 
-        result = await db.query(query, [player_one, post_id, anfitrion_id, category])
+        result = await db.query(query, [player_one, post_id, anfitrion_id, category, coins_wagered])
         await notificationModel.createNotification(2, anfitrion_id, player_two, post_id, result.rows[0].room_uuid)
         return result.rows[0].room_uuid
         }else if(rol == "Anfitrion"){
-            query = `INSERT INTO betting_rooms(player_one, player_two, post_id, anfitrion_id, betting_room_category)
-            VALUES ($1, $2, $3, $4, $5) RETURNING room_uuid`
-            result = await db.query(query, [player_one, player_two, post_id, anfitrion_id, category])
+            query = `INSERT INTO betting_rooms(player_one, player_two, post_id, anfitrion_id, betting_room_category, coins_wagered)
+            VALUES ($1, $2, $3, $4, $5, $6) RETURNING room_uuid`
+            result = await db.query(query, [player_one, player_two, post_id, anfitrion_id, category, coins_wagered])
             await notificationModel.createNotification(2, anfitrion_id, player_one, post_id, result.rows[0].room_uuid)
             await notificationModel.createNotification(2, anfitrion_id, player_two, post_id, result.rows[0].room_uuid)
 

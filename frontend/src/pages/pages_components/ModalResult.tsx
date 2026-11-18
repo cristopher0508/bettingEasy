@@ -22,7 +22,8 @@ interface Player {
 export const ModalResult = ({props,room}:ResultProps)=>{
     const [winner, setWinner] = useState<number | Player>(0)
     const [result, setResult] = useState<string>("")
-
+    const datos: string | null = localStorage.getItem("bettor_profile")
+    const user  = datos ? JSON.parse(datos): ""
     const showResult = ()=>{
         if(typeof props !== "string" && typeof props !== "number"){
             const jugadores: Player[] =  [room?.player_one_profile, room?.player_two_profile]
@@ -59,7 +60,7 @@ export const ModalResult = ({props,room}:ResultProps)=>{
        <div className='content-message-modal'>
         <span className='modal-message'>
            {typeof props !== "string" && typeof props !== "number" ? 
-           (typeof winner !== "number" ? `ha ganado   ${winner?.bettor_name}` : winner):result 
+           (typeof winner !== "number" ? (winner?.bettor_id == user.bettor_id ? "Has ganado": `Ha ganado ${winner?.bettor_name}`) : winner):result 
            
            }
         </span>

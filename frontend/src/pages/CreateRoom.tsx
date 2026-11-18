@@ -7,7 +7,8 @@ import '../css/createroom.css'
 
 interface RolElections {
     category: string,
-    rol: string
+    rol: string,
+    coins_wagered:string
 
 }
 
@@ -22,6 +23,7 @@ interface Profiles {
 interface DataToCreateRoom{
     rol: string,
     category: string,
+    coins_wagered:string,
     players: Profiles[],
     anfitrion_id: number
 }
@@ -36,7 +38,8 @@ export const CreateRoom = ():React.JSX.Element=>{
     const [statusButton, setStatusButton] = useState<boolean>(true)
     const [rol, setRol] = useState<RolElections>({
         category:"",
-        rol:""
+        rol:"",
+        coins_wagered:""
     })
     const navigate = useNavigate()
     const datos: string | null = localStorage.getItem("bettor_profile")
@@ -102,6 +105,7 @@ export const CreateRoom = ():React.JSX.Element=>{
         const newRoom : DataToCreateRoom = {
             rol: rol.rol,
             category: rol.category,
+            coins_wagered: rol.coins_wagered,
             players:players,
             anfitrion_id: user.bettor_id
         }
@@ -144,7 +148,9 @@ export const CreateRoom = ():React.JSX.Element=>{
                 <option value="Anfitrion">Anfitrion</option>
                 <option value="Participante">Participante</option>
             </select>
-           {rol.category && rol.rol ? <div className='container-inputs-users'>
+            <label htmlFor="" className='label-room-betting'>Seleciona la cantidad a apostar: </label>
+            <input type="number" name="coins_wagered" id="" className='betting-category input-number' onChange={handleSelectRol} />
+           {rol.category && rol.rol && rol.coins_wagered ? <div className='container-inputs-users'>
 
             {rol.rol == "Anfitrion" ? (<>
             <div className='content-input-player-two'>

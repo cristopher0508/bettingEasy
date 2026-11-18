@@ -93,4 +93,20 @@
     
 }
 
+.coins-wagered{
+    color: #FFD700;
+    font-size: 25px;
+}
+
+.content-coins{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+
+}
+
+.span-coins{
+    font-size: 18px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
 

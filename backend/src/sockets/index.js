@@ -1,5 +1,5 @@
 import Room from '../models/betting_room.model.js'
-
+import db from '../config/db.js'
 export const registerSockets = (io)=>{
     let results = []
     io.on("connection", async(socket)=>{
@@ -29,7 +29,8 @@ export const registerSockets = (io)=>{
                             {id: room.player_one, selections:[]},
                             {id:room.player_two, selections:[]}
                         ],
-                        winner_id: null
+                        winner_id: null,
+                        coins_wagered: room.coins_wagered
                     }
                     results.push(game)
                 }
@@ -54,7 +55,7 @@ export const registerSockets = (io)=>{
 
 
 
-    socket.on("select-option", ({roomUUID, playerId, option})=>{
+    socket.on("select-option", async({roomUUID, playerId, option})=>{
         const game = results.find((g)=>g.roomUUID == roomUUID)
         if(!game) return
 
@@ -90,6 +91,13 @@ export const registerSockets = (io)=>{
             && !game.players[1].selections.every((selection)=>selection.state == true)){
                 result = game.players[0].id
                 game.winner_id = result
+                await db.query(`UPDATE betting_rooms SET winner_id = $1, status = $2,
+                finished_at = NOW() WHERE room_uuid =  $3`, [game.winner_id, "done", game.roomUUID])
+                await db.query(`UPDATE bettor_profile SET bettor_coins = bettor_coins + $1 , bettor_points = bettor_points + 20 
+                WHERE bettor_id = $2`, [game.coins_wagered, game.winner_id])
+                await db.query(`UPDATE bettor_profile SET bettor_coins = bettor_coins - $1 WHERE bettor_id = $2`, 
+                    [(game.coins_wagered / 2), game.players[1].id])
+                
                 io.to(roomUUID).emit("game-result", game)
 
             }
@@ -97,7 +105,14 @@ export const registerSockets = (io)=>{
             && game.players[1].selections.every((selection)=>selection.state == true)){
                 result = game.players[1].id
                 game.winner_id = result
+                await db.query(`UPDATE betting_rooms SET winner_id = $1, status = $2,
+                finished_at = NOW() WHERE room_uuid =  $3`, [game.winner_id, "done", game.roomUUID])
+                await db.query(`UPDATE bettor_profile SET bettor_coins = bettor_coins + $1 , bettor_points = bettor_points + 20 
+                WHERE bettor_id = $2`, [game.coins_wagered, game.winner_id])
+                await db.query(`UPDATE bettor_profile SET bettor_coins = bettor_coins - $1 WHERE bettor_id = $2`, 
+                    [(game.coins_wagered / 2), game.players[0].id])
                 io.to(roomUUID).emit("game-result", game)
+
         
             }
             console.log(game.winner_id)

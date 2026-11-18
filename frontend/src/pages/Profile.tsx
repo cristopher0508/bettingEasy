@@ -57,7 +57,7 @@ export const Profile = ():React.JSX.Element=>{
                     <p className='content-text-data'>Points</p>
                 </div>
                 <div className='content-data'>
-                    <FontAwesomeIcon icon={faCoins}/>
+                    <FontAwesomeIcon icon={faCoins} className='coins-logo-profile'/>
                     <p className='content-text-data'>{data[0].bettor_coins}  Coins</p>
                 </div>
             </div>
@@ -66,7 +66,7 @@ export const Profile = ():React.JSX.Element=>{
 
         </div>
          <div className="content-posts-profile">
-            { data.map((post)=>{
+            {data.some((post)=>post.betting_category == null || post.betting_questions == null) ? "No hay publicaciones":   data.map((post)=>{
                 return(<>
                 <Post props={post}/>
                 </>)
