@@ -41,6 +41,11 @@
     margin-top: 12px;
 }
 
+.link-name{
+    text-decoration: none;
+    color: #000;
+}
+
 .content-icon-point{
     width: 160px;
     height: auto;

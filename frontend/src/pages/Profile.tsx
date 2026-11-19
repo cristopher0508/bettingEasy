@@ -36,7 +36,7 @@ export const Profile = ():React.JSX.Element=>{
         bringProfile()
 
 
-    }, [])
+    }, [id])
     return(<>
     <Header />
     {data.length > 0 ?(<div className='container-profile'>

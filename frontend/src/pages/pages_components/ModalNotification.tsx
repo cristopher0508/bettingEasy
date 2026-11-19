@@ -20,6 +20,8 @@ interface DataUpdateRoom {
 export const Notification = ({props, onClose}: NotificationsProps)=>{
     const [dataUpdate, setDataUpdate] = useState<DataUpdateRoom>()
     const navigate = useNavigate()
+     const datos: string | null = localStorage.getItem("bettor_profile")
+     const user  = datos ? JSON.parse(datos): ""
 
     const acceptIntoRoom = async(notification: Notifications):Promise<void>=>{
 
@@ -37,6 +39,11 @@ export const Notification = ({props, onClose}: NotificationsProps)=>{
 
     useEffect(()=>{
         console.log(props)
+        const updateNotifications = async():Promise<void>=>{
+            const response = await axios.put(`http://localhost:3000/api/notifications/update-notifications/${user.bettor_id}`)
+            console.log(response.data)
+        }
+        updateNotifications()
     }, [])
     return(<>
     <div className='modal-container'>

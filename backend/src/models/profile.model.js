@@ -47,4 +47,15 @@ const searchProfile = async(bettor_name)=>{
     }
 }
 
-export default {createProfile, showProfile, searchProfile}
+const updatePointsProfile = async(bettor_id)=>{
+    try{
+        const query = `UPDATE bettor_profile SET bettor_points = bettor_points + 10 WHERE bettor_id = $1`
+        const result = await db.query(query, [bettor_id])
+        return result.rows
+
+    }catch(error){
+        return `Error al actualizar puntos del perfil: ${error}`
+    }
+}
+
+export default {createProfile, showProfile, searchProfile, updatePointsProfile}

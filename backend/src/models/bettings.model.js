@@ -61,4 +61,16 @@ const bringPostbyCategory = async(category, player_one, player_two) =>{
 
 }
 
-export default {createBettings, allBettingsPosts, bringPostbyCategory}
+const updatePointsPost = async(betting_post_id)=>{
+    try{
+        const query = `UPDATE betting_posts SET betting_points = betting_points + 20 WHERE betting_post_id = $1`
+        const result = await db.query(query, [betting_post_id])
+        return result.rows
+
+
+    }catch(error){
+        return `hubo un error al actualizar los puntos del post: ${error}`
+    }
+}
+
+export default {createBettings, allBettingsPosts, bringPostbyCategory, updatePointsPost}

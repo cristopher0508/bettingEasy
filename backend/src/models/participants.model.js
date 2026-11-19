@@ -1,5 +1,7 @@
 import db from '../config/db.js'
 import Notifications from './notification.model.js'
+import Profile from '../models/profile.model.js'
+import Post from './bettings.model.js'
 
 const createParticipant  = async(participant_id, betting_post_id, betting_owner_post_id, betting_result)=>{
     try{
@@ -15,7 +17,10 @@ const createParticipant  = async(participant_id, betting_post_id, betting_owner_
         betting_owner_post_id, betting_result) VALUES ($1, $2, $3, $4);`
 
         await db.query(query, [participant_id, betting_post_id, betting_owner_post_id, betting_result])
-
+        await Post.updatePointsPost(betting_post_id)
+        if(betting_result == "won"){
+            await Profile.updatePointsProfile(participant_id)
+        }
         
         await Notifications.createNotification(1, participant_id, betting_owner_post_id, betting_post_id)
 

@@ -48,7 +48,7 @@ export const Room = ()=>{
     const [numForms, setNumForms] = useState<number>(0)
     const [result, setResult] = useState<number | string | game>("")
     const datos: string | null = localStorage.getItem("bettor_profile")
-    const navigate = useNavigate()
+    const navigate = useNavigate()  
     const user  = datos ? JSON.parse(datos): ""
 
     const nextImages = ():void=>{

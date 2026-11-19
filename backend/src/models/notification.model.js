@@ -45,4 +45,19 @@ const getNotifications = async(bettor_id)=>{
 
 }
 
-export default {createNotification, getNotifications}
+const updateNotificationById = async(bettor_id)=>{
+    try{
+        const query = `UPDATE betting_notifications SET betting_notification_is_read = true WHERE 
+        betting_notification_recipient = $1`
+
+        const result = await db.query(query, [bettor_id])
+        return result.rows
+
+
+    }catch(error){
+        return `Error al actualizar notificacion: ${error}`
+
+    }
+}
+
+export default {createNotification, getNotifications, updateNotificationById}

@@ -4,6 +4,7 @@ import { type Selections } from "./Form"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faChevronLeft, faChevronRight, faUsers } from "@fortawesome/free-solid-svg-icons"
 import { ModalParticipants } from "./ModalParticipants"
+import { Link } from "react-router-dom"
 import axios from 'axios'
 import '../css_components/post.css'
 
@@ -39,6 +40,7 @@ export interface Participants {
 
 export const Post = ({props}:PropsData | any)=>{
     useEffect(()=>{
+        console.log(props)
          const getParticipants = async():Promise<void>=>{
             try{
             const response = await axios.get(`http://localhost:3000/api/participant/getParticipants-by-post/${props.betting_post_id}`)
@@ -162,7 +164,7 @@ export const Post = ({props}:PropsData | any)=>{
     <div className="post-content">
         <div className="content-img-name-points">
             <img src={`http://localhost:3000/uploads/photoProfile/${props.bettor_image}`} alt=""  className="bettor-image"/>
-            <h4 className="bettor_name">{props.bettor_name}</h4>
+           <Link to={`/profile/${props.betting_post_author_id}`} className="link-name"><h4 className="bettor_name">{props.bettor_name}</h4></Link>
             <div className="content-icon-point">
                 <FontAwesomeIcon icon={faUsers} className="icon-users" onClick={()=>{setModalParticipant(true)}}/>
                 <span className="post_point">Points:{props.betting_points}</span>
