@@ -14,7 +14,7 @@ interface RolElections {
 
 
 
-interface Profiles {
+export interface Profiles {
     bettor_id: number,
     bettor_image: string,
     bettor_name: string
@@ -140,6 +140,7 @@ export const CreateRoom = ():React.JSX.Element=>{
                 <option value="Musica">Musica</option>
                 <option value="Literatura">Literatura</option>
                 <option value="Ciencias">Ciencias</option>
+                <option value="Religion">Religion</option>
                 <option value="Otros">Otros</option>
             </select>
             <label htmlFor="" className='label-room-betting'>Seleciona el rol: </label>

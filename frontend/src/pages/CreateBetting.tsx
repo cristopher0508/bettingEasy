@@ -90,6 +90,7 @@ export const CreateBetting = ()=>{
                 <option value="Musica">Musica</option>
                 <option value="Literatura">Literatura</option>
                 <option value="Ciencias">Ciencias</option>
+                <option value="Religion">Religion</option>
                 <option value="Otros">Otros</option>
             </select>
             <button className='button-create-forms' onClick={handleButtonSubmit}>

@@ -36,6 +36,45 @@
     justify-content: center;
     align-items: center;
     gap: 5px;
+    position: relative;
+
+}
+.content-search-profile{
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 10px;
+    background-color: #fff;
+    height: 200px;
+    max-width: 600px;
+    position: absolute;
+    overflow-y: auto;
+    margin-top: 270px;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.25)
+}
+
+.content-profile-item{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+.link-search-profile{
+    text-decoration: none;
+    color:#000
+}
+
+.image-search{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
+}
+
+.profile-name-search{
+    margin-top: 10px;
+    font-family: Arial, Helvetica, sans-serif;
 
 }
 
@@ -69,6 +108,7 @@
     justify-content: center;
     align-items: center;
     gap: 5px;
+    padding-right: 5px;
     
 
 }
